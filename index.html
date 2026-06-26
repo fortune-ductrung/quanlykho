@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Hệ Thống Quản Lý Khoai Tây Sợi Siêu Dài &amp; Rainbow
+            Sauces</title>
+        <script
+            src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+            rel="stylesheet">
+        <style>
+        body { font-family: 'Inter', sans-serif; }
+        .matrix-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+        .matrix-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+        .matrix-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .matrix-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+    </head>
+    <body
+        class="bg-slate-50 text-slate-800 min-h-screen antialiased flex flex-col">
+
+        <div
+            class="max-w-[1750px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 flex flex-col gap-8">
+
+            <div
+                class="relative bg-gradient-to-r from-amber-400 to-yellow-300 rounded-3xl p-6 sm:p-8 md:p-10 shadow-lg overflow-hidden border border-amber-300">
+                <div
+                    class="absolute -right-10 -bottom-10 text-amber-500/20 pointer-events-none transform rotate-12">
+                    <svg class="w-64 h-64" fill="currentColor"
+                        viewBox="0 0 20 20"><path
+                            d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"></path></svg>
+                </div>
+                <div class="relative z-10 max-w-3xl">
+                    <span
+                        class="bg-slate-900 text-amber-400 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full shadow-sm">🍟
+                        Hệ Thống Quản Lý Chuyên Nghiệp</span>
+                    <h1
+                        class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mt-3 mb-2">HỆ
+                        THỐNG THEO DÕI ĐIỀU HÀNH </h1>
+                    <p
+                        class="text-slate-800 font-medium text-sm sm:text-base opacity-90">Theo
+                        dõi doanh thu bán hàng, kiểm soát nguyên vật liệu tiêu
+                        hao (bột khoai, hũ sốt, hộp dài) và quản lý chi phí vận
+                        hành chi tiết chống thất thoát.</p>
+                </div>
+            </div>
+
+            <div
+                class="bg-white p-2 rounded-2xl shadow-xs border border-slate-200 w-full overflow-x-auto">
+                <div class="flex gap-2 min-w-max">
+                    <button id="btn-tab-sot"
+                        class="tab-btn flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300 cursor-pointer bg-amber-400 text-slate-900 shadow-md"
+                        onclick="switchTab('tab-sot')">🌈 Kho Sốt (kg)</button>
+                    <button id="btn-tab-kho"
+                        class="tab-btn flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300 cursor-pointer text-slate-500 hover:text-slate-900 hover:bg-slate-100"
+                        onclick="switchTab('tab-kho')">📦 Bột Khoai &amp; Bao Bì
+                        Vận Chuyển</button>
+                    <button id="btn-tab-hr"
+                        class="tab-btn flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300 cursor-pointer text-slate-500 hover:text-slate-900 hover:bg-slate-100"
+                        onclick="switchTab('tab-hr')">👥 Chấm Công &amp; Quỹ
+                        Lương</button>
+                    <button id="btn-tab-finance"
+                        class="tab-btn flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300 cursor-pointer text-slate-500 hover:text-slate-900 hover:bg-slate-100"
+                        onclick="switchTab('tab-finance')">💰 Thu Chi &amp; Quản
+                        Lý Khoản Chi Ngày</button>
+                </div>
+            </div>
+
+            <div id="tab-sot"
+                class="tab-content transition-opacity duration-300 block">
+                <div id="sotWarningTop"
+                    class="hidden bg-rose-50 border-l-4 border-rose-500 p-4 rounded-xl mb-6 shadow-xs animate-pulse text-rose-800 text-sm">
+                    <div
+                        class="flex items-center gap-2 font-bold mb-1 text-rose-900">⚠️
+                        CẢNH BÁO SẮP HẾT SỐT (≤ 2.00 kg):</div>
+                    <ul id="sotWarningListTop"
+                        class="list-disc pl-5 font-medium"></ul>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div
+                        class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between transition-all duration-300 hover:shadow-md">
+                        <div>
+                            <h2
+                                class="text-base font-bold text-slate-900 pb-3 border-b border-slate-100 flex items-center gap-2"><span
+                                    class="p-1.5 bg-rose-100 text-rose-600 rounded-lg">📉</span>
+                                Báo Sử Dụng Sốt Ca Làm</h2>
+                            <form id="sotUseForm" class="space-y-4 mt-4">
+                                <div><label
+                                        class="block text-xs font-semibold text-slate-500 uppercase mb-1">Ngày
+                                        xài</label><input type="date"
+                                        class="date-picker sot-date w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"></div>
+                                <div><label
+                                        class="block text-xs font-semibold text-slate-500 uppercase mb-1">Chọn
+                                        loại sốt</label><select
+                                        id="sotUseSelect"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"></select></div>
+                                <div><label
+                                        class="block text-xs font-semibold text-slate-500 uppercase mb-1">Số
+                                        lượng xài (kg)</label><input
+                                        type="number" id="sotUseAmount"
+                                        step="0.01" min="0.01"
+                                        placeholder="0.00"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"
+                                        required></div>
+                                <button type="submit"
+                                    class="w-full py-2.5 bg-rose-500 hover:bg-rose-600 text-white font-semibold text-sm rounded-lg transition-all cursor-pointer">Xác
+                                    Nhận Xuất Kho</button>
+                            </form>
+                        </div>
+                        <div class="mt-6">
+                            <h3
+                                class="text-xs font-bold text-slate-400 uppercase mb-2">Nhật
+                                ký xuất sốt trong ca</h3>
+                            <div
+                                class="logs-list bg-slate-50 border border-slate-200 rounded-xl p-3 max-h-[160px] overflow-y-auto text-xs"
+                                id="sotUseLogs">Trống...</div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between transition-all duration-300 hover:shadow-md">
+                        <div>
+                            <h2
+                                class="text-base font-bold text-slate-900 pb-3 border-b border-slate-100 flex items-center gap-2"><span
+                                    class="p-1.5 bg-emerald-100 text-emerald-600 rounded-lg">📈</span>
+                                Nhập Thêm Sốt Mới</h2>
+                            <form id="sotImportForm" class="space-y-4 mt-4">
+                                <div><label
+                                        class="block text-xs font-semibold text-slate-500 uppercase mb-1">Ngày
+                                        lấy về</label><input type="date"
+                                        class="date-picker sot-date w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"></div>
+                                <div><label
+                                        class="block text-xs font-semibold text-slate-500 uppercase mb-1">Chọn
+                                        loại sốt</label><select
+                                        id="sotImportSelect"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"></select></div>
+                                <div><label
+                                        class="block text-xs font-semibold text-slate-500 uppercase mb-1">Số
+                                        lượng nhập (kg)</label><input
+                                        type="number" id="sotImportAmount"
+                                        step="0.01" min="0.01"
+                                        placeholder="0.00"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"
+                                        required></div>
+                                <button type="submit"
+                                    class="w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm rounded-lg transition-all cursor-pointer">Xác
+                                    Nhận Nhập Kho</button>
+                            </form>
+                        </div>
+                        <div class="mt-6">
+                            <h3
+                                class="text-xs font-bold text-slate-400 uppercase mb-2">Nhật
+                                ký nhập hàng</h3>
+                            <div
+                                class="logs-list bg-slate-50 border border-slate-200 rounded-xl p-3 max-h-[120px] overflow-y-auto text-xs mb-2"
+                                id="sotImportLogs">Trống...</div>
+                            <button onclick="resetAllData('sot')"
+                                class="w-full py-1.5 bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-400 font-medium text-xs rounded-lg transition-colors cursor-pointer">Xóa
+                                toàn bộ kho sốt</button>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs transition-all duration-300 hover:shadow-md">
+                        <h2
+                            class="text-base font-bold text-slate-900 pb-3 border-b border-slate-100 flex items-center gap-2"><span>📊</span>
+                            Báo Cáo Xuất Nhập Tồn Ngày</h2>
+                        <div
+                            class="bg-slate-50 border border-slate-200 rounded-xl p-3 my-4">
+                            <label
+                                class="block text-xs font-semibold text-slate-500 uppercase mb-1">Bộ
+                                lọc ngày xem</label>
+                            <input type="date" id="sotFilterDate"
+                                class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-sm"
+                                onchange="renderSotTable()">
+                        </div>
+                        <div
+                            class="overflow-x-auto border border-slate-100 rounded-xl max-h-[380px] overflow-y-auto">
+                            <table
+                                class="w-full text-sm text-left border-collapse">
+                                <thead
+                                    class="bg-slate-50 sticky top-0 text-xs font-semibold text-slate-500 border-b border-slate-200">
+                                    <tr><th class="px-3 py-2.5">Loại Sốt</th><th
+                                            class="px-3 py-2.5 text-right">Đầu</th><th
+                                            class="px-3 py-2.5 text-right text-rose-500">Xuất</th><th
+                                            class="px-3 py-2.5 text-right text-emerald-500">Nhập</th><th
+                                            class="px-3 py-2.5 text-right">Cuối</th></tr>
+                                </thead>
+                                <tbody id="sotTableBody"
+                                    class="divide-y divide-slate-100 font-medium"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs mt-8">
+                    <div
+                        class="flex flex-col md:flex-row md:items-center justify-between pb-4 mb-4 border-b border-slate-100 gap-4">
+                        <h2
+                            class="text-lg font-bold text-slate-900 flex items-center gap-2"><span>📅</span>
+                            Bảng Lũy Tiến Xuất / Tồn Sốt Toàn Tháng</h2>
+                        <div
+                            class="flex flex-wrap items-center gap-3 bg-slate-50 p-2 border border-slate-200 rounded-xl text-sm">
+                            <input type="month" id="sotMatrixMonth"
+                                class="bg-white border border-slate-200 rounded-lg px-2 py-1 text-sm"
+                                onchange="renderSotTable()">
+                            <select id="sotMatrixWeek"
+                                class="bg-white border border-slate-200 rounded-lg px-2 py-1 text-sm"
+                                onchange="renderSotTable()">
+                                <option value="All">-- Cả tháng --</option>
+                                <option value="1">Tuần 1 (Ngày 1 - 7)</option>
+                                <option value="2">Tuần 2 (Ngày 8 - 14)</option>
+                                <option value="3">Tuần 3 (Ngày 15 - 21)</option>
+                                <option value="4">Tuần 4 (Ngày 22 - hết
+                                    tháng)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div
+                        class="matrix-scroll overflow-x-auto border border-slate-200 rounded-xl max-h-[450px]">
+                        <table
+                            class="w-full text-xs text-center border-collapse">
+                            <thead>
+                                <tr id="sotMatrixHeader1"
+                                    class="bg-slate-100 text-slate-700 font-bold divide-x divide-slate-200 border-b border-slate-200"></tr>
+                                <tr id="sotMatrixHeader2"
+                                    class="bg-slate-50 text-slate-500 font-semibold divide-x divide-slate-100 border-b border-slate-200"></tr>
+                            </thead>
+                            <tbody id="sotMatrixBody"
+                                class="divide-y divide-slate-200 font-medium text-slate-700"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-kho"
+                class="tab-content transition-opacity duration-300 hidden">
+                <div id="khoWarningTop"
+                    class="hidden bg-rose-50 border-l-4 border-rose-500 p-4 rounded-xl mb-6 shadow-xs text-rose-800 text-sm">
+                    <div
+                        class="flex items-center gap-2 font-bold mb-1 text-rose-900">⚠️
+                        BÁO ĐỘNG ĐỎ VẬT TƯ CHẠM HẠN MỨC TỐI THIỂU:</div>
+                    <ul id="khoWarningListTop"
+                        class="list-disc pl-5 font-medium"></ul>
+                </div>
+
+                <div
+                    class="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100 p-5 rounded-2xl mb-6 shadow-xs">
+                    <h3
+                        class="text-sm font-bold text-slate-900 flex items-center gap-2 mb-2">💡
+                        Tính năng tối ưu: Đối Chiếu Tiêu Hao Lý Thuyết (Chống
+                        thất thoát)</h3>
+                    <p class="text-xs text-slate-600 mb-3">Hệ thống tự động ước
+                        lượng mức tiêu hao nguyên liệu dựa theo doanh thu ngày
+                        được nhập ở Tab Doanh Thu (Ước tính trung bình 1 phần
+                        khoai dài 45.000đ tốn ~0.2kg bột chiên, 1 hộp đựng và 1
+                        hũ sốt).</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div
+                            class="bg-white p-3 rounded-xl border border-blue-200"><span
+                                class="text-xs text-slate-400">Bột khoai dự tính
+                                xài:</span> <span id="theoryPot"
+                                class="font-bold text-blue-600 block text-sm">0
+                                kg</span></div>
+                        <div
+                            class="bg-white p-3 rounded-xl border border-blue-200"><span
+                                class="text-xs text-slate-400">Hộp đựng dự tính
+                                xài:</span> <span id="theoryBox"
+                                class="font-bold text-blue-600 block text-sm">0
+                                cái</span></div>
+                        <div
+                            class="bg-white p-3 rounded-xl border border-blue-200"><span
+                                class="text-xs text-slate-400">Hũ đựng sốt dự
+                                tính xài:</span> <span id="theoryCup"
+                                class="font-bold text-blue-600 block text-sm">0
+                                cái</span></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div
+                        class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between transition-all duration-300 hover:shadow-md">
+                        <div>
+                            <h2
+                                class="text-base font-bold text-slate-900 pb-3 border-b border-slate-100 flex items-center gap-2"><span
+                                    class="p-1.5 bg-rose-100 text-rose-600 rounded-lg">📉</span>
+                                Cấp Phát Vật Tư / Bao Bì</h2>
+                            <form id="khoUseForm" class="space-y-4 mt-4">
+                                <div><label
+                                        class="block text-xs font-semibold text-slate-500 uppercase mb-1">Ngày
+                                        cấp phát</label><input type="date"
+                                        class="date-picker kho-date w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"></div>
+                                <div><label
+                                        class="block text-xs font-semibold text-slate-500 uppercase mb-1">Chọn
+                                        mặt hàng</label><select
+                                        id="khoUseSelect"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"
+                                        onchange="updateUnitLabel('use')"></select></div>
+                                <div><label id="khoUseUnitLabel"
+                                        class="block text-xs font-semibold text-slate-500 uppercase mb-1">Số
+                                        lượng xuất</label><input type="number"
+                                        id="khoUseAmount" step="0.01" min="0.01"
+                                        placeholder="0.00"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"
+                                        required></div>
+                                <button type="submit"
+                                    class="w-full py-2.5 bg-rose-500 hover:bg-rose-600 text-white font-semibold text-sm rounded-lg transition-all cursor-pointer">Xác
+                                    Nhận Xuất</button>
+                            </form>
+                        </div>
+                        <div class="mt-6">
+                            <h3
+                                class="text-xs font-bold text-slate-400 uppercase mb-2">Nhật
+                                ký cấp phát vật tư</h3>
+                            <div
+                                class="logs-list bg-slate-50 border border-slate-200 rounded-xl p-3 max-h-[160px] overflow-y-auto text-xs"
+                                id="khoUseLogs">Trống...</div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between transition-all duration-300 hover:shadow-md">
+                        <div>
+                            <h2
+                                class="text-base font-bold text-slate-900 pb-3 border-b border-slate-100 flex items-center gap-2"><span
+                                    class="p-1.5 bg-emerald-100 text-emerald-600 rounded-lg">📈</span>
+                                Nhập Nguyên Vật Liệu Lô Mới</h2>
+                            <form id="khoImportForm" class="space-y-4 mt-4">
+                                <div><label
+                                        class="block text-xs font-semibold text-slate-500 uppercase mb-1">Ngày
+                                        về hàng</label><input type="date"
+                                        class="date-picker kho-date w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"></div>
+                                <div><label
+                                        class="block text-xs font-semibold text-slate-500 uppercase mb-1">Chọn
+                                        mặt hàng</label><select
+                                        id="khoImportSelect"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"
+                                        onchange="updateUnitLabel('import')"></select></div>
+                                <div><label id="khoImportUnitLabel"
+                                        class="block text-xs font-semibold text-slate-500 uppercase mb-1">Số
+                                        lượng nhập</label><input type="number"
+                                        id="khoImportAmount" step="0.01"
+                                        min="0.01" placeholder="0.00"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"
+                                        required></div>
+                                <button type="submit"
+                                    class="w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm rounded-lg transition-all cursor-pointer">Xác
+                                    Nhận Nhập</button>
+                            </form>
+                        </div>
+                        <div class="mt-6">
+                            <h3
+                                class="text-xs font-bold text-slate-400 uppercase mb-2">Nhật
+                                ký lô nhập kho</h3>
+                            <div
+                                class="logs-list bg-slate-50 border border-slate-200 rounded-xl p-3 max-h-[120px] overflow-y-auto text-xs mb-2"
+                                id="khoImportLogs">Trống...</div>
+                            <button onclick="resetAllData('kho')"
+                                class="w-full py-1.5 bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-400 font-medium text-xs rounded-lg transition-colors cursor-pointer">Xóa
+                                toàn bộ vật tư ⚠️</button> 
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs transition-all duration-300 hover:shadow-md">
+                        <h2
+                            class="text-base font-bold text-slate-900 pb-3 border-b border-slate-100 flex items-center gap-2"><span>📊</span>
+                            Tồn Kho Chi Tiết Vật Tư</h2>
+                        <div
+                            class="bg-slate-50 border border-slate-200 rounded-xl p-3 my-4">
+                            <label
+                                class="block text-xs font-semibold text-slate-500 uppercase mb-1">Xem
+                                theo ngày cụ thể</label>
+                            <input type="date" id="khoFilterDate"
+                                class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-sm"
+                                onchange="renderKhoTable()">
+                        </div>
+                        <div
+                            class="overflow-x-auto border border-slate-100 rounded-xl max-h-[380px] overflow-y-auto">
+                            <table
+                                class="w-full text-sm text-left border-collapse">
+                                <thead
+                                    class="bg-slate-50 sticky top-0 text-xs font-semibold text-slate-500 border-b border-slate-200">
+                                    <tr><th class="px-3 py-2.5">Mặt Hàng</th><th
+                                            class="px-2 py-2.5 text-center">ĐVT</th><th
+                                            class="px-3 py-2.5 text-right">Đầu</th><th
+                                            class="px-3 py-2.5 text-right text-rose-500">Xuất</th><th
+                                            class="px-3 py-2.5 text-right text-emerald-500">Nhập</th><th
+                                            class="px-3 py-2.5 text-right">Cuối</th></tr>
+                                </thead>
+                                <tbody id="khoTableBody"
+                                    class="divide-y divide-slate-100 font-medium"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs mt-8">
+                    <div
+                        class="flex flex-col md:flex-row md:items-center justify-between pb-4 mb-4 border-b border-slate-100 gap-4">
+                        <h2
+                            class="text-lg font-bold text-slate-900 flex items-center gap-2"><span>📅</span>
+                            Bảng Tổng Hợp Lũy Tiến Xuất / Tồn Vật Tư &amp; Bao
+                            Bì</h2>
+                        <div
+                            class="flex flex-wrap items-center gap-3 bg-slate-50 p-2 border border-slate-200 rounded-xl text-sm">
+                            <input type="month" id="khoMatrixMonth"
+                                class="bg-white border border-slate-200 rounded-lg px-2 py-1 text-sm"
+                                onchange="renderKhoTable()">
+                            <select id="khoMatrixWeek"
+                                class="bg-white border border-slate-200 rounded-lg px-2 py-1 text-sm"
+                                onchange="renderKhoTable()">
+                                <option value="All">-- Cả tháng --</option>
+                                <option value="1">Tuần 1 (Ngày 1 - 7)</option>
+                                <option value="2">Tuần 2 (Ngày 8 - 14)</option>
+                                <option value="3">Tuần 3 (Ngày 15 - 21)</option>
+                                <option value="4">Tuần 4 (Ngày 22 - hết
+                                    tháng)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div
+                        class="matrix-scroll overflow-x-auto border border-slate-200 rounded-xl max-h-[450px]">
+                        <table
+                            class="w-full text-xs text-center border-collapse">
+                            <thead>
+                                <tr id="khoMatrixHeader1"
+                                    class="bg-slate-100 text-slate-700 font-bold divide-x divide-slate-200 border-b border-slate-200"></tr>
+                                <tr id="khoMatrixHeader2"
+                                    class="bg-slate-50 text-slate-500 font-semibold divide-x divide-slate-100 border-b border-slate-200"></tr>
+                            </thead>
+                            <tbody id="khoMatrixBody"
+                                class="divide-y divide-slate-200 font-medium text-slate-700"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-hr"
+                class="tab-content transition-opacity duration-300 hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                    <div
+                        class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs lg:col-span-1 space-y-6">
+                        <div>
+                            <h2
+                                class="text-base font-bold text-slate-900 pb-3 border-b border-slate-100 flex items-center gap-2">👥
+                                Thêm Thành Viên Mới</h2>
+                            <form id="hrStaffForm" class="space-y-4 mt-4">
+                                <div><label
+                                        class="block text-xs font-semibold text-slate-500 uppercase mb-1">Họ
+                                        tên nhân viên</label><input type="text"
+                                        id="hrName" placeholder="Nguyễn Văn A"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"
+                                        required></div>
+                                <div><label
+                                        class="block text-xs font-semibold text-slate-500 uppercase mb-1">Lương
+                                        theo giờ (VNĐ/h)</label><input
+                                        type="number" id="hrRate"
+                                        placeholder="25000"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"
+                                        required></div>
+                                <button type="submit"
+                                    class="w-full py-2 bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold text-sm rounded-lg transition-all cursor-pointer">+
+                                    Thêm Vào Hệ Thống</button>
+                            </form>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100">
+                            <h2
+                                class="text-base font-bold text-slate-900 pb-3 border-b border-slate-100 flex items-center gap-2">📅
+                                Nhật Ký Đi Làm Hàng Ngày</h2>
+                            <form id="hrAttendanceForm" class="space-y-4 mt-4">
+                                <div><label
+                                        class="block text-xs font-semibold text-slate-500 uppercase mb-1">Chọn
+                                        nhân viên</label><select
+                                        id="hrSelectStaff"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"></select></div>
+                                <div><label
+                                        class="block text-xs font-semibold text-slate-500 uppercase mb-1">Ngày
+                                        chấm công</label><input type="date"
+                                        id="hrAttDate"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"
+                                        required></div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label
+                                            class="block text-xs font-semibold text-slate-500 uppercase mb-1">Trạng
+                                            thái</label>
+                                        <select id="hrStatusSelect"
+                                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"
+                                            onchange="toggleHoursInput()">
+                                            <option value="Làm việc">Đi
+                                                Làm</option>
+                                            <option value="Nghỉ phép">Nghỉ /
+                                                Off</option>
+                                        </select>
+                                    </div>
+                                    <div id="hoursGroup">
+                                        <label
+                                            class="block text-xs font-semibold text-slate-500 uppercase mb-1">Số
+                                            giờ thực tế</label>
+                                        <input type="number" id="hrHours"
+                                            step="0.5" min="0" value="5"
+                                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"
+                                            required>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-xs font-semibold text-slate-500 uppercase mb-1">Xếp
+                                        vào tuần</label>
+                                    <select id="hrWeekSelect"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm">
+                                        <option value="Tuần 1">Tuần 1</option>
+                                        <option value="Tuần 2">Tuần 2</option>
+                                        <option value="Tuần 3">Tuần 3</option>
+                                        <option value="Tuần 4">Tuần 4</option>
+                                    </select>
+                                </div>
+                                <div><label
+                                        class="block text-xs font-semibold text-slate-500 uppercase mb-1">Lỗi
+                                        vi phạm / Ghi chú ca</label><input
+                                        type="text" id="hrViolation"
+                                        placeholder="Đi muộn, làm rơi khoai..."
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"></div>
+                                <button type="submit"
+                                    class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm rounded-lg transition-all cursor-pointer">Lưu
+                                    Bảng Công</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs lg:col-span-2">
+                        <div
+                            class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-4">
+                            <h2
+                                class="text-base font-bold text-slate-900 flex items-center gap-2">📊
+                                Doanh Thu Thu Nhập Nhân Viên Lũy Kế</h2>
+                            <input type="month" id="hrSalaryMonthFilter"
+                                class="bg-white border border-slate-200 rounded-md px-2 py-0.5 text-sm"
+                                onchange="renderHRTables()">
+                        </div>
+                        <div
+                            class="overflow-x-auto border border-slate-100 rounded-xl mt-4">
+                            <table
+                                class="w-full text-sm text-left border-collapse">
+                                <thead
+                                    class="bg-slate-50 text-xs font-semibold text-slate-500 border-b border-slate-200">
+                                    <tr><th class="px-4 py-3">Nhân Viên</th><th
+                                            class="px-4 py-3 text-right">Lương/Giờ</th><th
+                                            class="px-4 py-3 text-center">Tổng
+                                            Giờ Đã Làm</th><th
+                                            class="px-4 py-3 text-right text-emerald-600">Lương
+                                            Tổng Nhận</th><th
+                                            class="px-4 py-3 text-center">Thao
+                                            Tác</th></tr>
+                                </thead>
+                                <tbody id="hrStaffTableBody"
+                                    class="divide-y divide-slate-100 font-medium"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs mt-8">
+                    <div
+                        class="flex flex-col lg:flex-row lg:items-center justify-between pb-4 mb-4 border-b border-slate-100 gap-4">
+                        <h2
+                            class="text-base font-bold text-slate-900 uppercase tracking-tight">📅
+                            CHI TIẾT BẢNG CÔNG &amp; GHI CHÚ VI PHẠM</h2>
+                        <div
+                            class="flex flex-wrap items-center gap-3 bg-slate-50 p-2 border border-slate-200 rounded-xl text-sm">
+                            <input type="month" id="hrDetailsMonthFilter"
+                                class="bg-white border border-slate-200 rounded-lg px-2 py-1 text-sm"
+                                onchange="renderHRTables()">
+                            <select id="hrFilterWeek"
+                                class="bg-white border border-slate-200 rounded-lg px-2 py-1 text-sm"
+                                onchange="renderHRTables()">
+                                <option value="All">-- Tất cả các tuần
+                                    --</option>
+                                <option value="Tuần 1">Tuần 1</option>
+                                <option value="Tuần 2">Tuần 2</option>
+                                <option value="Tuần 3">Tuần 3</option>
+                                <option value="Tuần 4">Tuần 4</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div
+                        class="overflow-x-auto border border-slate-100 rounded-xl">
+                        <table class="w-full text-sm text-left border-collapse">
+                            <thead
+                                class="bg-slate-50 text-xs font-semibold text-slate-500 border-b border-slate-200">
+                                <tr>
+                                    <th class="px-4 py-3">Tuần</th><th
+                                        class="px-4 py-3">Ngày Làm</th><th
+                                        class="px-4 py-3">Nhân Viên</th><th
+                                        class="px-4 py-3 text-center">Trạng
+                                        Thái</th><th
+                                        class="px-4 py-3 text-center">Số
+                                        Giờ</th><th
+                                        class="px-4 py-3 text-right">Tạm
+                                        Tính</th><th class="px-4 py-3">Ghi
+                                        Chú</th><th
+                                        class="px-4 py-3 text-center">Xóa</th>
+                                </tr>
+                            </thead>
+                            <tbody id="hrWeekDetailsTableBody"
+                                class="divide-y divide-slate-100 font-medium text-slate-700"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-finance"
+                class="tab-content transition-opacity duration-300 hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div
+                        class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between transition-all duration-300 hover:shadow-md">
+                        <div>
+                            <h2
+                                class="text-base font-bold text-slate-900 pb-3 border-b border-slate-100 flex items-center gap-2"><span
+                                    class="p-1.5 bg-emerald-100 text-emerald-600 rounded-lg">💵</span>
+                                Ghi Nhận Doanh Thu Bán Khoai</h2>
+                            <form id="finRevenueForm" class="space-y-4 mt-4">
+                                <div><label
+                                        class="block text-xs font-semibold text-slate-500 uppercase mb-1">Ngày
+                                        doanh thu</label><input type="date"
+                                        id="finRevDate"
+                                        class="date-picker w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"
+                                        required></div>
+                                <div><label
+                                        class="block text-xs font-semibold text-slate-500 uppercase mb-1">Tiền
+                                        mặt Cash (VNĐ)</label><input
+                                        type="number" id="finCash" min="0"
+                                        placeholder="0"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"
+                                        required></div>
+                                <div><label
+                                        class="block text-xs font-semibold text-slate-500 uppercase mb-1">Chuyển
+                                        khoản Banking (VNĐ)</label><input
+                                        type="number" id="finTransfer" min="0"
+                                        placeholder="0"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"
+                                        required></div>
+                                <button type="submit"
+                                    class="w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm rounded-lg transition-all cursor-pointer">Cập
+                                    Nhật Hệ Thống</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between transition-all duration-300 hover:shadow-md">
+                        <div>
+                            <h2
+                                class="text-base font-bold text-slate-900 pb-3 border-b border-slate-100 flex items-center gap-2"><span
+                                    class="p-1.5 bg-rose-100 text-rose-600 rounded-lg">💸</span>
+                                Ghi Nhận Khoản Chi Phát Sinh</h2>
+                            <form id="finExpenseForm" class="space-y-4 mt-4">
+                                <div><label
+                                        class="block text-xs font-semibold text-slate-500 uppercase mb-1">Ngày
+                                        chi</label><input type="date"
+                                        id="finExpDate"
+                                        class="date-picker w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"
+                                        required></div>
+                                <div><label
+                                        class="block text-xs font-semibold text-slate-500 uppercase mb-1">Tên
+                                        mục chi (ví dụ: Mua dầu ăn, đá bi, túi
+                                        nilon)</label><input type="text"
+                                        id="finExpName"
+                                        placeholder="Túi bóng, Ship hàng..."
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"
+                                        required></div>
+                                <div><label
+                                        class="block text-xs font-semibold text-slate-500 uppercase mb-1">Số
+                                        tiền chi ra (VNĐ)</label><input
+                                        type="number" id="finExpAmount" min="0"
+                                        placeholder="0"
+                                        class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm"
+                                        required></div>
+                                <button type="submit"
+                                    class="w-full py-2.5 bg-rose-500 hover:bg-rose-600 text-white font-semibold text-sm rounded-lg transition-all cursor-pointer">Lưu
+                                    Khoản Chi</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs transition-all duration-300 hover:shadow-md">
+                        <h2
+                            class="text-base font-bold text-slate-900 pb-3 border-b border-slate-100 flex items-center gap-2">🔍
+                            Hiệu Suất Ngày &amp; Xem Khoản Chi Chi Tiết</h2>
+                        <div
+                            class="bg-slate-50 border border-slate-200 rounded-xl p-3 my-4">
+                            <label
+                                class="block text-xs font-semibold text-slate-500 uppercase mb-1">Chọn
+                                ngày để xem chi tiết khoản chi</label>
+                            <input type="date" id="finFilterDate"
+                                class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-sm font-semibold"
+                                onchange="renderFinanceDashboard()">
+                        </div>
+
+                        <div class="space-y-3">
+                            <div
+                                class="p-3 bg-amber-50 border border-amber-200 rounded-xl cursor-pointer hover:bg-amber-100 transition-all duration-200"
+                                onclick="toggleExpenseModal()">
+                                <div class="flex justify-between items-center">
+                                    <span
+                                        class="text-xs font-bold text-slate-700 flex items-center gap-1">✨
+                                        Danh Sách Khoản Chi Ngày (Bấm xem tất
+                                        cả):</span>
+                                    <span
+                                        class="text-xs font-bold bg-amber-400 text-slate-900 px-2 py-0.5 rounded-full"
+                                        id="lblExpCount">0</span>
+                                </div>
+                                <div
+                                    class="text-[11px] text-slate-500 mt-1 italic"
+                                    id="lblExpSummary">Nhấp để xem danh sách chi
+                                    tiết đầy đủ dạng danh mục lớn...</div>
+                            </div>
+
+                            <div
+                                class="space-y-1.5 text-xs font-medium p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                <div class="flex justify-between"><span>💵 Tiền
+                                        mặt:</span><span id="lblDayCash"
+                                        class="font-bold">0</span></div>
+                                <div class="flex justify-between"><span>💳
+                                        Chuyển khoản:</span><span
+                                        id="lblDayTransfer"
+                                        class="font-bold">0</span></div>
+                                <div
+                                    class="border-t border-dashed border-slate-200 my-2"></div>
+                                <div
+                                    class="flex justify-between text-indigo-600 font-bold"><span>🛍️
+                                        Tổng thu ngày:</span><span
+                                        id="lblDayTotalRev">0</span></div>
+                                <div
+                                    class="flex justify-between text-rose-500 font-bold"><span>💸
+                                        Tổng chi ngày:</span><span
+                                        id="lblDayTotalExp">0</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs mt-8">
+                    <div
+                        class="flex flex-col lg:flex-row lg:items-center justify-between pb-4 mb-6 border-b border-slate-100 gap-4">
+                        <h2
+                            class="text-base font-bold text-slate-900 uppercase tracking-tight">📊
+                            BẢNG THỐNG KÊ DOANH THU &amp; THU CHI THEO TUẦN
+                            TRONG THÁNG</h2>
+                        <div
+                            class="flex flex-wrap items-center gap-3 bg-slate-50 p-2 border border-slate-200 rounded-xl text-sm">
+                            <input type="month" id="financeMonthFilter"
+                                class="bg-white border border-slate-200 rounded-lg px-2 py-1 text-sm"
+                                onchange="renderFinanceDashboard()">
+                            <select id="financeWeekFilter"
+                                class="bg-white border border-slate-200 rounded-lg px-2 py-1 text-sm"
+                                onchange="renderFinanceDashboard()">
+                                <option value="All">-- Cả tháng --</option>
+                                <option value="1">Tuần 1 (Ngày 1 - 7)</option>
+                                <option value="2">Tuần 2 (Ngày 8 - 14)</option>
+                                <option value="3">Tuần 3 (Ngày 15 - 21)</option>
+                                <option value="4">Tuần 4 (Ngày 22 - hết
+                                    tháng)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div
+                        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                        <div
+                            class="p-4 bg-blue-50 border border-blue-100 rounded-2xl flex flex-col justify-between shadow-xs">
+                            <span
+                                class="text-xs font-bold text-blue-500 uppercase"
+                                id="cardRevTitle">Tổng Doanh Thu</span>
+                            <div
+                                class="text-xl font-extrabold text-blue-900 mt-2"
+                                id="mTotalRev">0 đ</div>
+                        </div>
+                        <div
+                            class="p-4 bg-rose-50 border border-rose-100 rounded-2xl flex flex-col justify-between shadow-xs">
+                            <span
+                                class="text-xs font-bold text-rose-500 uppercase"
+                                id="cardExpTitle">Tổng Chi Phí Lẻ</span>
+                            <div
+                                class="text-xl font-extrabold text-rose-900 mt-2"
+                                id="mTotalExp">0 đ</div>
+                        </div>
+                        <div
+                            class="p-4 bg-amber-50 border border-amber-100 rounded-2xl flex flex-col justify-between shadow-xs">
+                            <span
+                                class="text-xs font-bold text-amber-600 uppercase"
+                                id="cardSalaryTitle">Tổng Lương NV</span>
+                            <div
+                                class="text-xl font-extrabold text-amber-900 mt-2"
+                                id="mTotalSalary">0 đ</div>
+                        </div>
+                        <div
+                            class="p-4 bg-emerald-50 border border-emerald-100 rounded-2xl flex flex-col justify-between shadow-xs">
+                            <span
+                                class="text-xs font-bold text-emerald-600 uppercase"
+                                id="cardProfitTitle">Lợi Nhuận Ròng</span>
+                            <div
+                                class="text-xl font-extrabold text-emerald-900 mt-2"
+                                id="mNetProfit">0 đ</div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="overflow-x-auto border border-slate-100 rounded-xl">
+                        <table class="w-full text-sm text-left border-collapse">
+                            <thead
+                                class="bg-slate-50 text-xs font-semibold text-slate-500 border-b border-slate-200">
+                                <tr>
+                                    <th class="px-4 py-3">Mốc Thời Gian</th>
+                                    <th
+                                        class="px-4 py-3 text-blue-600 font-bold text-right">Tổng
+                                        Thu (Doanh Thu)</th>
+                                    <th
+                                        class="px-4 py-3 text-rose-500 font-bold text-right">Tổng
+                                        Chi Phí Lẻ</th>
+                                    <th
+                                        class="px-4 py-3 text-amber-600 font-bold text-right">Tổng
+                                        Lương Nhân Viên Đã Trả</th>
+                                    <th
+                                        class="px-4 py-3 text-emerald-600 font-bold text-right">Lợi
+                                        Nhuận Ròng</th>
+                                </tr>
+                            </thead>
+                            <tbody id="finMonthTableBody"
+                                class="divide-y divide-slate-100 font-medium text-slate-700"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="expenseModal"
+            class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center z-50 hidden transition-opacity duration-300">
+            <div
+                class="bg-white rounded-2xl w-full max-w-xl mx-4 shadow-xl overflow-hidden transform transition-all flex flex-col max-h-[85vh]">
+                <div
+                    class="bg-slate-900 text-white p-4 flex justify-between items-center">
+                    <div>
+                        <h3 class="font-bold text-base" id="modalTitle">Chi Tiết
+                            Khoản Chi Ngày</h3>
+                        <p class="text-[11px] text-slate-400">Xem đầy đủ, chính
+                            xác, có thể xóa mục nhập sai</p>
+                    </div>
+                    <button onclick="toggleExpenseModal()"
+                        class="text-slate-400 hover:text-white font-bold text-xl cursor-pointer">&times;</button>
+                </div>
+                <div class="p-4 overflow-y-auto flex-1 space-y-2 bg-slate-50"
+                    id="modalExpenseList">Trống...</div>
+                <div
+                    class="p-3 bg-white border-t border-slate-100 flex justify-end">
+                    <button onclick="toggleExpenseModal()"
+                        class="px-4 py-2 bg-amber-400 text-slate-900 font-bold text-xs rounded-xl shadow-xs hover:bg-amber-500 cursor-pointer">Đóng
+                        Cửa Sổ</button>
+                </div>
+            </div>
+        </div>
+
+        <footer
+            class="bg-white border-t border-slate-200 py-4 mt-12 text-center text-xs text-slate-400 font-medium">
+            Hệ Thống Kho Tổng Hợp Khoai Tây Sợi Siêu Dài Hoàng Anh
+        </footer>
+
+        <script>
+    const SOT_LIST = [
+        { id: 1, name: "Sốt Kem", initial: 5 },
+        { id: 2, name: "Sốt Phô Mai", initial: 3.5 },
+        { id: 3, name: "Sốt Trứng Muối", initial: 3 },
+        { id: 4, name: "Sốt phô mai cay", initial: 2.5 },
+        { id: 5, name: "Sốt bơ xanh", initial: 0 },
+        { id: 6, name: "Sốt cam xanh", initial: 0.3 },
+        { id: 7, name: "Sốt việt quất", initial: 0.5 },
+        { id: 8, name: "Sốt dâu tây", initial: 0 },
+        { id: 9, name: "Sốt wasabi", initial: 0 },
+        { id: 10, name: "Sốt tương ớt", initial: 1.8 },
+        { id: 11, name: "Sốt phô chanh dây", initial: 2},
+        { id: 12, name: "Sốt tương cà", initial: 0.8 },
+        { id: 13, name: "Sốt matcha", initial: 0 },
+        { id: 14, name: "Sốt socola", initial: 1 },
+        { id: 15, name: "Sốt mayo", initial: 1.8 },
+    ];
+
+    const KHO_LIST = [
+        { id: 101, name: "Bột chiên khoai", unit: "kg", initial: 50, minAlert: 10 },
+        { id: 102, name: "Hũ đựng sốt", unit: "cái", initial: 1000, minAlert: 200 },
+        { id: 103, name: "Dầu ăn", unit: "lít", initial: 30, minAlert: 5 },
+        { id: 104, name: "Xiên que", unit: "cái", initial: 2000, minAlert: 300 },
+        { id: 105, name: "Hộp đựng khoai", unit: "cái", initial: 500, minAlert: 80 },
+        { id: 106, name: "Túi bóng", unit: "bịch", initial: 40, minAlert: 8 },
+        { id: 107, name: "Găng tay", unit: "hộp", initial: 40, minAlert: 8 },
+        { id: 109, name: "Giấy nến", unit: "bịch", initial: 40, minAlert: 8 },
+    ];
+
+    let sotUseLogs = JSON.parse(localStorage.getItem('sotUseLogs_v12')) || [];
+    let sotImportLogs = JSON.parse(localStorage.getItem('sotImportLogs_v12')) || [];
+    let khoUseLogs = JSON.parse(localStorage.getItem('khoUseLogs_v12')) || [];
+    let khoImportLogs = JSON.parse(localStorage.getItem('khoImportLogs_v12')) || [];
+    let hrStaffs = JSON.parse(localStorage.getItem('hrStaffs_v12')) || [];
+    let hrAttendance = JSON.parse(localStorage.getItem('hrAttendance_v12')) || [];
+    let finRevenue = JSON.parse(localStorage.getItem('finRevenue_v12')) || {};
+    let finExpenses = JSON.parse(localStorage.getItem('finExpenses_v12')) || [];
+
+    const nowObj = new Date();
+    const todayStr = nowObj.toISOString().split('T')[0];
+    const currentMonthStr = todayStr.substring(0, 7);
+    
+    // Thuật toán tự động tìm tuần thực tế của ngày hiện tại (Ngày 1-7: T1, 8-14: T2, 15-21: T3, 22-hết: T4)
+    const currentDayNum = nowObj.getDate();
+    let autoWeekVal = "4";
+    if (currentDayNum <= 7) autoWeekVal = "1";
+    else if (currentDayNum <= 14) autoWeekVal = "2";
+    else if (currentDayNum <= 21) autoWeekVal = "3";
+
+    document.querySelectorAll('.date-picker').forEach(el => el.value = todayStr);
+    document.getElementById('sotFilterDate').value = todayStr;
+    document.getElementById('khoFilterDate').value = todayStr;
+    document.getElementById('finFilterDate').value = todayStr;
+
+    document.getElementById('sotMatrixMonth').value = currentMonthStr;
+    document.getElementById('khoMatrixMonth').value = currentMonthStr;
+    document.getElementById('hrSalaryMonthFilter').value = currentMonthStr;
+    document.getElementById('hrDetailsMonthFilter').value = currentMonthStr;
+    document.getElementById('financeMonthFilter').value = currentMonthStr;
+    
+    // Gán cấu hình hiển thị mặc định theo tuần hiện tại cho các selector tuần
+    document.getElementById('sotMatrixWeek').value = autoWeekVal;
+    document.getElementById('khoMatrixWeek').value = autoWeekVal;
+    document.getElementById('hrFilterWeek').value = "Tuần " + autoWeekVal;
+    document.getElementById('financeWeekFilter').value = autoWeekVal;
+
+    // Gán giá trị mặc định cho ô thêm ngày chấm công
+    document.getElementById('hrWeekSelect').value = "Tuần " + autoWeekVal;
+
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.remove('bg-amber-400', 'text-slate-900', 'shadow-md');
+            btn.classList.add('text-slate-500', 'hover:text-slate-900', 'hover:bg-slate-100');
+        });
+        document.getElementById(tabId).classList.remove('hidden');
+        document.getElementById('btn-' + tabId).classList.add('bg-amber-400', 'text-slate-900', 'shadow-md');
+    }
+
+    function initDropdowns() {
+        document.getElementById('sotUseSelect').innerHTML = SOT_LIST.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+        document.getElementById('sotImportSelect').innerHTML = SOT_LIST.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+        const khoOptions = KHO_LIST.map(k => `<option value="${k.id}">${k.name} (${k.unit})</option>`).join('');
+        document.getElementById('khoUseSelect').innerHTML = khoOptions;
+        document.getElementById('khoImportSelect').innerHTML = khoOptions;
+        updateUnitLabel('use'); updateUnitLabel('import');
+        updateHRDropdown();
+    }
+
+    function updateUnitLabel(formType) {
+        const selectId = formType === 'use' ? 'khoUseSelect' : 'khoImportSelect';
+        const labelId = formType === 'use' ? 'khoUseUnitLabel' : 'khoImportUnitLabel';
+        const itemId = parseInt(document.getElementById(selectId).value);
+        const item = KHO_LIST.find(k => k.id === itemId);
+        if (item) { document.getElementById(labelId).innerText = `Số lượng (${item.unit})`; }
+    }
+
+    function formatDate(dateStr) {
+        if(!dateStr) return '';
+        const [year, month, day] = dateStr.split('-'); return `${day}/${month}/${year}`;
+    }
+    
+    function getCurrentTimeStr() {
+        const now = new Date(); return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function getDaysInMonthFiltered(monthSelectorId, weekSelectorId) {
+        const monthVal = document.getElementById(monthSelectorId).value;
+        if(!monthVal) return [];
+        const [year, month] = monthVal.split('-').map(Number);
+        const totalDays = new Date(year, month, 0).getDate();
+        let startDay = 1, endDay = totalDays;
+        const weekVal = document.getElementById(weekSelectorId).value;
+        if(weekVal !== 'All') {
+            const wk = parseInt(weekVal);
+            if(wk === 1) { startDay = 1; endDay = 7; }
+            else if(wk === 2) { startDay = 8; endDay = 14; }
+            else if(wk === 3) { startDay = 15; endDay = 21; }
+            else if(wk === 4) { startDay = 22; endDay = totalDays; }
+        }
+        let list = [];
+        for(let i = startDay; i <= endDay; i++) { list.push(`${year}-${String(month).padStart(2, '0')}-${String(i).padStart(2, '0')}`); }
+        return list;
+    }
+
+    function toggleHoursInput() {
+        const status = document.getElementById('hrStatusSelect').value;
+        document.getElementById('hoursGroup').style.display = (status === 'Nghỉ phép') ? 'none' : 'block';
+        if(status === 'Nghỉ phép') document.getElementById('hrHours').value = 0;
+    }
+
+    function toggleExpenseModal() {
+        const modal = document.getElementById('expenseModal');
+        modal.classList.toggle('hidden');
+        if(!modal.classList.contains('hidden')) {
+            const targetDate = document.getElementById('finFilterDate').value;
+            document.getElementById('modalTitle').innerText = `Các khoản chi ngày: ${formatDate(targetDate)}`;
+            const dayExpList = finExpenses.filter(e => e.date === targetDate);
+            const container = document.getElementById('modalExpenseList');
+            if(dayExpList.length === 0) {
+                container.innerHTML = `<div class="p-8 text-center text-slate-400 font-medium">Hôm nay chưa có khoản chi lẻ nào được ghi nhận.</div>`;
+            } else {
+                container.innerHTML = dayExpList.map((e, index) => `
+                    <div class="bg-white border border-slate-200 p-3.5 rounded-xl flex justify-between items-center shadow-xs">
+                        <div>
+                            <span class="text-xs bg-rose-100 text-rose-700 px-2 py-0.5 rounded-md font-bold mr-2">Mục chi ${index + 1}</span>
+                            <span class="text-sm font-bold text-slate-800">${e.name}</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm font-extrabold text-rose-600">-${e.amount.toLocaleString()} đ</span>
+                            <button onclick="deleteExpense(${e.id})" class="p-1 text-slate-300 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer" title="Xóa chi phí">🗑️</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+    }
+
+    // ================= SỐT CẦU VỒNG FUNCTION =================
+    function renderSotTable() {
+        const tbody = document.getElementById('sotTableBody'); tbody.innerHTML = '';
+        const targetDate = document.getElementById('sotFilterDate').value;
+        let allDates = new Set([todayStr]);
+        sotUseLogs.forEach(l => allDates.add(l.date)); sotImportLogs.forEach(l => allDates.add(l.date));
+        let latestDate = Array.from(allDates).sort().pop();
+        let lowSotCurrent = [];
+
+        SOT_LIST.forEach(sauce => {
+            const uBefore = sotUseLogs.filter(l => l.sauceId === sauce.id && l.date < targetDate).reduce((s, l) => s + l.amount, 0);
+            const iBefore = sotImportLogs.filter(l => l.sauceId === sauce.id && l.date < targetDate).reduce((s, l) => s + l.amount, 0);
+            const startOfDay = sauce.initial - uBefore + iBefore;
+            const uToday = sotUseLogs.filter(l => l.sauceId === sauce.id && l.date === targetDate).reduce((s, l) => s + l.amount, 0);
+            const iToday = sotImportLogs.filter(l => l.sauceId === sauce.id && l.date === targetDate).reduce((s, l) => s + l.amount, 0);
+            const endOfDay = startOfDay - uToday + iToday;
+
+            const isLow = endOfDay <= 2;
+            if(isLow) tbody.innerHTML += `<tr class="bg-rose-50/70 text-rose-700">`;
+            else tbody.innerHTML += `<tr class="hover:bg-slate-50">`;
+
+            const uTotal = sotUseLogs.filter(l => l.sauceId === sauce.id && l.date <= latestDate).reduce((s, l) => s + l.amount, 0);
+            const iTotal = sotImportLogs.filter(l => l.sauceId === sauce.id && l.date <= latestDate).reduce((s, l) => s + l.amount, 0);
+            const realStock = sauce.initial - uTotal + iTotal;
+            if (realStock <= 2) lowSotCurrent.push(`${sauce.name} (Còn: ${realStock.toFixed(2)} kg)`);
+
+            tbody.innerHTML += `
+                    <td class="px-3 py-2.5 font-bold text-slate-900">${sauce.name}</td>
+                    <td class="px-3 py-2.5 text-right">${startOfDay.toFixed(2)} kg</td>
+                    <td class="px-3 py-2.5 text-right font-bold text-rose-500">${uToday > 0 ? '-' + uToday.toFixed(2) : '-'}</td>
+                    <td class="px-3 py-2.5 text-right font-bold text-emerald-500">${iToday > 0 ? '+' + iToday.toFixed(2) : '-'}</td>
+                    <td class="px-3 py-2.5 text-right font-bold text-slate-900">${endOfDay.toFixed(2)} kg ${isLow?'⚠️':''}</td>
+                </tr>`;
+        });
+        const bannerTop = document.getElementById('sotWarningTop');
+        if(lowSotCurrent.length > 0) {
+            bannerTop.classList.remove('hidden');
+            document.getElementById('sotWarningListTop').innerHTML = lowSotCurrent.map(n => `<li>Loại sốt [<b>${n}</b>] cần nhập thêm hàng ngay!</li>`).join('');
+        } else { bannerTop.classList.add('hidden'); }
+        renderSotMatrix();
+    }
+
+    function renderSotMatrix() {
+        const days = getDaysInMonthFiltered('sotMatrixMonth', 'sotMatrixWeek');
+        if(days.length === 0) return;
+        let h1 = `<th rowspan="2" class="px-4 py-3 bg-slate-900 text-amber-400 font-bold text-left min-w-[150px]">Tên Loại Sốt</th>`, h2 = ``;
+        days.forEach(d => {
+            h1 += `<th colspan="2" class="px-2 py-2 bg-amber-50 text-slate-800 font-bold border-l border-slate-200 min-w-[80px]">${d.split('-')[2]}/${d.split('-')[1]}</th>`;
+            h2 += `<th class="px-1 py-1 text-rose-500 border-l border-slate-200">Xài</th><th class="px-1 py-1 text-blue-600 border-l border-slate-100">Tồn</th>`;
+        });
+        document.getElementById('sotMatrixHeader1').innerHTML = h1; document.getElementById('sotMatrixHeader2').innerHTML = h2;
+        let bodyHtml = '';
+        SOT_LIST.forEach(sauce => {
+            bodyHtml += `<tr class="hover:bg-slate-50"><td class="px-4 py-2.5 font-bold text-slate-900 border-r border-slate-200 text-left">${sauce.name}</td>`;
+            days.forEach(d => {
+                const uBefore = sotUseLogs.filter(l => l.sauceId === sauce.id && l.date < d).reduce((s, l) => s + l.amount, 0);
+                const iBefore = sotImportLogs.filter(l => l.sauceId === sauce.id && l.date < d).reduce((s, l) => s + l.amount, 0);
+                const startOfDay = sauce.initial - uBefore + iBefore;
+                const uToday = sotUseLogs.filter(l => l.sauceId === sauce.id && l.date === d).reduce((s, l) => s + l.amount, 0);
+                const iToday = sotImportLogs.filter(l => l.sauceId === sauce.id && l.date === d).reduce((s, l) => s + l.amount, 0);
+                const endOfDay = startOfDay - uToday + iToday;
+                bodyHtml += `<td class="px-2 py-2 text-rose-500 border-l border-slate-200">${uToday > 0 ? uToday.toFixed(1) : '-'}</td><td class="px-2 py-2 border-l border-slate-100 ${endOfDay<=2?'bg-rose-50 text-rose-600 font-bold':''}">${endOfDay.toFixed(1)}</td>`;
+            });
+            bodyHtml += `</tr>`;
+        });
+        document.getElementById('sotMatrixBody').innerHTML = bodyHtml;
+    }
+
+    // ================= VẬT TƯ & ĐỊNH MỨC HAO HỤT LÝ THUYẾT =================
+    function renderKhoTable() {
+        const tbody = document.getElementById('khoTableBody'); tbody.innerHTML = '';
+        const targetDate = document.getElementById('khoFilterDate').value;
+        let allDates = new Set([todayStr]);
+        khoUseLogs.forEach(l => allDates.add(l.date)); khoImportLogs.forEach(l => allDates.add(l.date));
+        let latestDate = Array.from(allDates).sort().pop();
+        let lowKhoCurrent = [];
+
+        const revObj = finRevenue[targetDate] || { cash: 0, transfer: 0 };
+        const totalRev = revObj.cash + revObj.transfer;
+        const estimatedPortions = Math.floor(totalRev / 45000);
+        
+        document.getElementById('theoryPot').innerText = (estimatedPortions * 0.2).toFixed(1) + ' kg';
+        document.getElementById('theoryBox').innerText = estimatedPortions + ' cái';
+        document.getElementById('theoryCup').innerText = estimatedPortions + ' cái';
+
+        KHO_LIST.forEach(item => {
+            const uBefore = khoUseLogs.filter(l => l.itemId === item.id && l.date < targetDate).reduce((s, l) => s + l.amount, 0);
+            const iBefore = khoImportLogs.filter(l => l.itemId === item.id && l.date < targetDate).reduce((s, l) => s + l.amount, 0);
+            const startOfDay = item.initial - uBefore + iBefore;
+            const uToday = khoUseLogs.filter(l => l.itemId === item.id && l.date === targetDate).reduce((s, l) => s + l.amount, 0);
+            const iToday = khoImportLogs.filter(l => l.itemId === item.id && l.date === targetDate).reduce((s, l) => s + l.amount, 0);
+            const endOfDay = startOfDay - uToday + iToday;
+
+            const isLow = endOfDay <= item.minAlert;
+            if(isLow) tbody.innerHTML += `<tr class="bg-rose-50 text-rose-700">`;
+            else tbody.innerHTML += `<tr class="hover:bg-slate-50">`;
+
+            const uTotal = khoUseLogs.filter(l => l.itemId === item.id && l.date <= latestDate).reduce((s, l) => s + l.amount, 0);
+            const iTotal = khoImportLogs.filter(l => l.itemId === item.id && l.date <= latestDate).reduce((s, l) => s + l.amount, 0);
+            const realStock = item.initial - uTotal + iTotal;
+            if (realStock <= item.minAlert) lowKhoCurrent.push(`${item.name} (Còn: ${realStock.toFixed(1)} ${item.unit})`);
+
+            tbody.innerHTML += `
+                    <td class="px-3 py-2.5 font-bold text-slate-900">${item.name}</td>
+                    <td class="px-2 py-2.5 text-center text-slate-400 text-xs">${item.unit}</td>
+                    <td class="px-3 py-2.5 text-right">${startOfDay.toFixed(1)}</td>
+                    <td class="px-3 py-2.5 text-right font-bold text-rose-500">${uToday > 0 ? '-' + uToday.toFixed(1) : '-'}</td>
+                    <td class="px-3 py-2.5 text-right font-bold text-emerald-500">${iToday > 0 ? '+' + iToday.toFixed(1) : '-'}</td>
+                    <td class="px-3 py-2.5 text-right font-bold text-slate-900">${endOfDay.toFixed(1)} ${isLow?'⚠️':''}</td>
+                </tr>`;
+        });
+        const bannerTop = document.getElementById('khoWarningTop');
+        if(lowKhoCurrent.length > 0) {
+            bannerTop.classList.remove('hidden');
+            document.getElementById('khoWarningListTop').innerHTML = lowKhoCurrent.map(txt => `<li>Nguyên vật liệu [<b>${txt}</b>] đã chạm đáy, đặt gấp!</li>`).join('');
+        } else { bannerTop.classList.add('hidden'); }
+        renderKhoMatrix();
+    }
+
+    function renderKhoMatrix() {
+        const days = getDaysInMonthFiltered('khoMatrixMonth', 'khoMatrixWeek');
+        if(days.length === 0) return;
+        let h1 = `<th rowspan="2" class="px-4 py-3 bg-slate-900 text-amber-400 font-bold text-left min-w-[150px]">Tên Mặt Hàng</th>`, h2 = ``;
+        days.forEach(d => {
+            h1 += `<th colspan="2" class="px-2 py-2 bg-amber-50 text-slate-800 font-bold border-l border-slate-200 min-w-[80px]">${d.split('-')[2]}/${d.split('-')[1]}</th>`;
+            h2 += `<th class="px-1 py-1 text-rose-500 border-l border-slate-200">Xuất</th><th class="px-1 py-1 text-blue-600 border-l border-slate-100">Tồn</th>`;
+        });
+        document.getElementById('khoMatrixHeader1').innerHTML = h1; document.getElementById('khoMatrixHeader2').innerHTML = h2;
+        let bodyHtml = '';
+        KHO_LIST.forEach(item => {
+            bodyHtml += `<tr class="hover:bg-slate-50"><td class="px-4 py-2.5 font-bold text-slate-900 border-r border-slate-200 text-left">${item.name}</td>`;
+            days.forEach(d => {
+                const uBefore = khoUseLogs.filter(l => l.itemId === item.id && l.date < d).reduce((s, l) => s + l.amount, 0);
+                const iBefore = khoImportLogs.filter(l => l.itemId === item.id && l.date < d).reduce((s, l) => s + l.amount, 0);
+                const startOfDay = item.initial - uBefore + iBefore;
+                const uToday = khoUseLogs.filter(l => l.itemId === item.id && l.date === d).reduce((s, l) => s + l.amount, 0);
+                const iToday = khoImportLogs.filter(l => l.itemId === item.id && d === l.date).reduce((s, l) => s + l.amount, 0);
+                const endOfDay = startOfDay - uToday + iToday;
+                bodyHtml += `<td class="px-2 py-2 text-rose-500 border-l border-slate-200">${uToday > 0 ? uToday.toFixed(0) : '-'}</td><td class="px-2 py-2 border-l border-slate-100 ${endOfDay<=item.minAlert?'bg-rose-50 text-rose-600 font-bold':''}">${endOfDay.toFixed(0)}</td>`;
+            });
+            bodyHtml += `</tr>`;
+        });
+        document.getElementById('khoMatrixBody').innerHTML = bodyHtml;
+    }
+
+    // ================= NHÂN SỰ & CHẤM CÔNG =================
+    function updateHRDropdown() {
+        const select = document.getElementById('hrSelectStaff');
+        if(select) select.innerHTML = hrStaffs.map(s => `<option value="${s.id}">${s.name} (${parseInt(s.rate).toLocaleString()} đ/h)</option>`).join('');
+    }
+
+    document.getElementById('hrStaffForm').addEventListener('submit', function(e) {
+        e.preventDefault(); const name = document.getElementById('hrName').value.trim(); const rate = parseInt(document.getElementById('hrRate').value) || 0;
+        hrStaffs.push({ id: Date.now(), name, rate }); localStorage.setItem('hrStaffs_v12', JSON.stringify(hrStaffs));
+        document.getElementById('hrName').value = ''; document.getElementById('hrRate').value = ''; updateHRDropdown(); renderHRTables();
+    });
+
+    document.getElementById('hrAttendanceForm').addEventListener('submit', function(e) {
+        e.preventDefault(); const staffId = parseInt(document.getElementById('hrSelectStaff').value); const date = document.getElementById('hrAttDate').value;
+        const status = document.getElementById('hrStatusSelect').value; const week = document.getElementById('hrWeekSelect').value;
+        const hours = parseFloat(document.getElementById('hrHours').value) || 0; const violation = document.getElementById('hrViolation').value.trim() || 'Không có';
+        if(!staffId) { alert("Vui lòng thêm nhân viên trước!"); return; }
+        hrAttendance.push({ id: Date.now(), staffId, date, status, week, hours, violation }); localStorage.setItem('hrAttendance_v12', JSON.stringify(hrAttendance));
+        document.getElementById('hrViolation').value = ''; renderHRTables(); renderFinanceDashboard(); alert("Ghi nhận ngày công hoàn tất!");
+    });
+
+    function deleteStaff(id) {
+        if(!confirm("Xóa thành viên này sẽ mất dữ liệu liên quan?")) return;
+        hrStaffs = hrStaffs.filter(s => s.id !== id); hrAttendance = hrAttendance.filter(a => a.staffId !== id);
+        localStorage.setItem('hrStaffs_v12', JSON.stringify(hrStaffs)); localStorage.setItem('hrAttendance_v12', JSON.stringify(hrAttendance));
+        updateHRDropdown(); renderHRTables(); renderFinanceDashboard();
+    }
+
+    function deleteAttLog(id) {
+        if(!confirm("Xóa bảng công ngày này?")) return;
+        hrAttendance = hrAttendance.filter(a => a.id !== id); localStorage.setItem('hrAttendance_v12', JSON.stringify(hrAttendance));
+        renderHRTables(); renderFinanceDashboard();
+    }
+
+    function renderHRTables() {
+        const tbodyStaff = document.getElementById('hrStaffTableBody'); tbodyStaff.innerHTML = '';
+        const salaryMonth = document.getElementById('hrSalaryMonthFilter').value;
+        hrStaffs.forEach(s => {
+            const sLogs = hrAttendance.filter(a => a.staffId === s.id && a.date.startsWith(salaryMonth));
+            const totalHours = sLogs.reduce((sum, a) => sum + a.hours, 0);
+            tbodyStaff.innerHTML += `
+                <tr class="hover:bg-slate-50">
+                    <td class="px-4 py-3 font-bold text-slate-900">${s.name}</td>
+                    <td class="px-4 py-3 text-right text-slate-500">${s.rate.toLocaleString()} đ</td>
+                    <td class="px-4 py-3 text-center font-bold text-amber-600">${totalHours} h</td>
+                    <td class="px-4 py-3 text-right font-extrabold text-emerald-600">${(totalHours * s.rate).toLocaleString()} đ</td>
+                    <td class="px-4 py-3 text-center"><button class="text-rose-500 font-semibold text-xs cursor-pointer" onclick="deleteStaff(${s.id})">❌ Xóa</button></td>
+                </tr>`;
+        });
+
+        const tbodyWeek = document.getElementById('hrWeekDetailsTableBody'); tbodyWeek.innerHTML = '';
+        const detailsMonth = document.getElementById('hrDetailsMonthFilter').value;
+        const filterWeek = document.getElementById('hrFilterWeek').value;
+        let filteredAtt = hrAttendance.filter(a => a.date.startsWith(detailsMonth));
+        if(filterWeek !== 'All') filteredAtt = filteredAtt.filter(a => a.week === filterWeek);
+        filteredAtt.sort((a,b) => a.week.localeCompare(b.week) || a.date.localeCompare(b.date));
+
+        if(filteredAtt.length === 0) {
+            tbodyWeek.innerHTML = `<tr><td colspan="8" class="px-4 py-6 text-center text-slate-400">Không có bản ghi công.</td></tr>`;
+        } else {
+            filteredAtt.forEach(a => {
+                const staff = hrStaffs.find(s => s.id === a.staffId);
+                if(staff) {
+                    tbodyWeek.innerHTML += `
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3"><span class="px-2 py-0.5 bg-slate-100 text-[11px] font-bold rounded-md">${a.week}</span></td>
+                            <td class="px-4 py-3 text-xs text-slate-400">${formatDate(a.date)}</td>
+                            <td class="px-4 py-3 font-bold text-slate-900">${staff.name}</td>
+                            <td class="px-4 py-3 text-center"><span class="px-2 py-0.5 text-xs font-bold rounded-full ${a.status==='Nghỉ phép'?'bg-rose-100 text-rose-700':'bg-emerald-100 text-emerald-700'}">${a.status}</span></td>
+                            <td class="px-4 py-3 text-center font-bold">${a.hours} h</td>
+                            <td class="px-4 py-3 text-right font-bold text-emerald-600">${(a.hours * staff.rate).toLocaleString()} đ</td>
+                            <td class="px-4 py-3 text-xs ${a.violation!=='Không có'?'text-rose-600 font-bold':'text-slate-400'}">${a.violation}</td>
+                            <td class="px-4 py-3 text-center"><button class="text-slate-300 hover:text-rose-500 cursor-pointer" onclick="deleteAttLog(${a.id})">🗑️</button></td>
+                        </tr>`;
+                }
+            });
+        }
+    }
+
+    // ================= TÀI CHÍNH THU CHI & XỬ LÝ KHOẢN CHI =================
+    document.getElementById('finRevenueForm').addEventListener('submit', function(e) {
+        e.preventDefault(); const date = document.getElementById('finRevDate').value;
+        const cash = parseInt(document.getElementById('finCash').value) || 0; const transfer = parseInt(document.getElementById('finTransfer').value) || 0;
+        finRevenue[date] = { cash, transfer }; localStorage.setItem('finRevenue_v12', JSON.stringify(finRevenue));
+        document.getElementById('finFilterDate').value = date; document.getElementById('financeMonthFilter').value = date.substring(0, 7);
+        renderFinanceDashboard(); renderKhoTable(); alert("Đã lưu doanh thu bán hàng!");
+    });
+
+    document.getElementById('finExpenseForm').addEventListener('submit', function(e) {
+        e.preventDefault(); const date = document.getElementById('finExpDate').value;
+        const name = document.getElementById('finExpName').value.trim(); const amount = parseInt(document.getElementById('finExpAmount').value) || 0;
+        finExpenses.push({ id: Date.now(), date, name, amount }); localStorage.setItem('finExpenses_v12', JSON.stringify(finExpenses));
+        document.getElementById('finExpName').value = ''; document.getElementById('finExpAmount').value = '';
+        document.getElementById('finFilterDate').value = date; document.getElementById('financeMonthFilter').value = date.substring(0, 7);
+        renderFinanceDashboard();
+        
+        const modal = document.getElementById('expenseModal');
+        if(modal.classList.contains('hidden')) toggleExpenseModal();
+    });
+
+    function deleteExpense(id) {
+        if(!confirm("Bạn chắc chắn muốn xóa mục chi phí lẻ này?")) return;
+        finExpenses = finExpenses.filter(e => e.id !== id);
+        localStorage.setItem('finExpenses_v12', JSON.stringify(finExpenses));
+        renderFinanceDashboard();
+        
+        const modal = document.getElementById('expenseModal');
+        if(!modal.classList.contains('hidden')) {
+            modal.classList.add('hidden'); toggleExpenseModal();
+        }
+    }
+
+    function renderFinanceDashboard() {
+        const targetDate = document.getElementById('finFilterDate').value;
+        const dayRev = finRevenue[targetDate] || { cash: 0, transfer: 0 };
+        const dayExpList = finExpenses.filter(e => e.date === targetDate);
+        const dayTotalRev = dayRev.cash + dayRev.transfer;
+        const dayTotalExp = dayExpList.reduce((sum, e) => sum + e.amount, 0);
+
+        document.getElementById('lblDayCash').innerText = dayRev.cash.toLocaleString() + ' đ';
+        document.getElementById('lblDayTransfer').innerText = dayRev.transfer.toLocaleString() + ' đ';
+        document.getElementById('lblDayTotalRev').innerText = dayTotalRev.toLocaleString() + ' đ';
+        document.getElementById('lblDayTotalExp').innerText = dayTotalExp.toLocaleString() + ' đ';
+        
+        document.getElementById('lblExpCount').innerText = dayExpList.length;
+        if(dayExpList.length > 0) {
+            document.getElementById('lblExpSummary').innerHTML = `Hôm nay đã chi ${dayExpList.length} khoản: <b>${dayExpList.map(e => e.name).join(', ')}</b>. Nhấp để xổ ra xem danh sách lớn.`;
+        } else {
+            document.getElementById('lblExpSummary').innerText = "Hôm nay chưa có khoản chi nào. Bấm để kiểm tra chi tiết.";
+        }
+
+        const selMonth = document.getElementById('financeMonthFilter').value;
+        const filterWeek = document.getElementById('financeWeekFilter').value;
+        const tbodyMonth = document.getElementById('finMonthTableBody'); tbodyMonth.innerHTML = '';
+        
+        let monthTotalRev = 0, monthTotalExp = 0, monthTotalSalary = 0;
+
+        if(selMonth) {
+            const [year, month] = selMonth.split('-').map(Number);
+            const totalDays = new Date(year, month, 0).getDate();
+            
+            // Định nghĩa mốc ngày của 4 tuần tương ứng trong tháng
+            const weeksDefinition = [
+                { id: "1", name: "Tuần 1", start: 1, end: 7 },
+                { id: "2", name: "Tuần 2", start: 8, end: 14 },
+                { id: "3", name: "Tuần 3", start: 15, end: 21 },
+                { id: "4", name: "Tuần 4", start: 22, end: totalDays }
+            ];
+
+            // Cập nhật nhãn tiêu đề thẻ Card dựa trên lựa chọn Bộ Lọc (Tuần hay Cả tháng)
+            if (filterWeek === 'All') {
+                document.getElementById('cardRevTitle').innerText = "Tổng Doanh Thu Tháng";
+                document.getElementById('cardExpTitle').innerText = "Tổng Chi Phí Lẻ Tháng";
+                document.getElementById('cardSalaryTitle').innerText = "Tổng Lương NV Tháng";
+                document.getElementById('cardProfitTitle').innerText = "Lợi Nhuận Ròng Tháng";
+            } else {
+                document.getElementById('cardRevTitle').innerText = `Doanh Thu Tuần ${filterWeek}`;
+                document.getElementById('cardExpTitle').innerText = `Chi Phí Lẻ Tuần ${filterWeek}`;
+                document.getElementById('cardSalaryTitle').innerText = `Lương NV Tuần ${filterWeek}`;
+                document.getElementById('cardProfitTitle').innerText = `Lợi Nhuận Ròng Tuần ${filterWeek}`;
+            }
+
+            weeksDefinition.forEach(wk => {
+                // Nếu đang lọc một tuần cụ thể thì bỏ qua các tuần khác trong vòng lặp render
+                if (filterWeek !== 'All' && filterWeek !== wk.id) return;
+
+                let weekRev = 0;
+                let weekExp = 0;
+                let weekSalary = 0;
+                let currentDaysList = [];
+
+                for(let i = wk.start; i <= wk.end; i++) {
+                    const dateString = `${year}-${String(month).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+                    currentDaysList.push(dateString);
+
+                    // Cộng dồn doanh thu tuần
+                    if(finRevenue[dateString]) {
+                        weekRev += (finRevenue[dateString].cash + finRevenue[dateString].transfer);
+                    }
+                    // Cộng dồn chi phí lẻ tuần
+                    const dayExp = finExpenses.filter(e => e.date === dateString).reduce((sum, e) => sum + e.amount, 0);
+                    weekExp += dayExp;
+                }
+
+                // Cộng dồn lương nhân viên theo tuần
+                hrStaffs.forEach(s => {
+                    const staffWeekAtt = hrAttendance.filter(a => a.staffId === s.id && currentDaysList.includes(a.date));
+                    weekSalary += staffWeekAtt.reduce((sum, a) => sum + a.hours, 0) * s.rate;
+                });
+
+                // Luỹ tiến tổng cho khối thẻ Card phía trên (Chỉ gom các tuần được chọn để hiển thị)
+                monthTotalRev += weekRev;
+                monthTotalExp += weekExp;
+                monthTotalSalary += weekSalary;
+
+                let weekNetProfit = weekRev - weekExp - weekSalary;
+
+                tbodyMonth.innerHTML += `
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-3 font-bold text-slate-900">${wk.name} <span class="text-xs font-normal text-slate-400 block">(Ngày ${wk.start} - ${wk.end})</span></td>
+                        <td class="px-4 py-3 text-right font-semibold text-blue-600">${weekRev.toLocaleString()} đ</td>
+                        <td class="px-4 py-3 text-right font-semibold text-rose-500">${weekExp.toLocaleString()} đ</td>
+                        <td class="px-4 py-3 text-right font-semibold text-amber-600">${weekSalary.toLocaleString()} đ</td>
+                        <td class="px-4 py-3 text-right font-extrabold ${weekNetProfit >= 0 ? 'text-emerald-600' : 'text-rose-700'}">${weekNetProfit.toLocaleString()} đ</td>
+                    </tr>`;
+            });
+        }
+
+        // Đổ dữ liệu tổng hợp trực quan lên các ô Card
+        document.getElementById('mTotalRev').innerText = monthTotalRev.toLocaleString() + ' đ';
+        document.getElementById('mTotalExp').innerText = monthTotalExp.toLocaleString() + ' đ';
+        document.getElementById('mTotalSalary').innerText = monthTotalSalary.toLocaleString() + ' đ';
+        document.getElementById('mNetProfit').innerText = (monthTotalRev - monthTotalExp - monthTotalSalary).toLocaleString() + ' đ';
+    }
+
+    // ================= NHẬT KÝ ĐỒNG BỘ HỆ THỐNG KHO VÀ ĐIỀU CHỈNH LOGS =================
+    function updateLogsDisplay() {
+        const renderList = (logs, containerId, isSot, isImport) => {
+            const container = document.getElementById(containerId); if (!container) return;
+            if (logs.length === 0) { container.innerHTML = "<div class='text-slate-400 italic'>Trống...</div>"; return; }
+            container.innerHTML = logs.map((l, idx) => {
+                const name = isSot ? SOT_LIST.find(s => s.id === l.sauceId)?.name : KHO_LIST.find(k => k.id === l.itemId)?.name;
+                return `
+                    <div class="flex justify-between items-center py-1 border-b border-slate-100 last:border-b-0">
+                        <span><span class="bg-slate-200 text-slate-700 px-1 py-0.5 rounded-sm font-mono text-[10px] mr-1">${l.time}</span> <b class="${isImport?'text-emerald-600':'text-rose-500'}">${isImport?'+':'-'}${l.amount}</b> | ${name} <small class="text-slate-400">(${formatDate(l.date)})</small></span>
+                        <button class="text-slate-300 hover:text-rose-500 cursor-pointer" onclick="deleteLog('${containerId}', ${idx})">❌</button>
+                    </div>`;
+            }).reverse().join('');
+        };
+        renderList(sotUseLogs, 'sotUseLogs', true, false); renderList(sotImportLogs, 'sotImportLogs', true, true);
+        renderList(khoUseLogs, 'khoUseLogs', false, false); renderList(khoImportLogs, 'khoImportLogs', false, true);
+    }
+
+    function deleteLog(containerId, index) {
+        if (!confirm("Hủy thao tác xuất nhập kho này?")) return;
+        if (containerId === 'sotUseLogs') sotUseLogs.splice(index, 1);
+        if (containerId === 'sotImportLogs') sotImportLogs.splice(index, 1);
+        if (containerId === 'khoUseLogs') khoUseLogs.splice(index, 1);
+        if (containerId === 'khoImportLogs') khoImportLogs.splice(index, 1);
+        saveAndRenderAll();
+    }
+
+    function saveAndRenderAll() {
+        localStorage.setItem('sotUseLogs_v12', JSON.stringify(sotUseLogs)); localStorage.setItem('sotImportLogs_v12', JSON.stringify(sotImportLogs));
+        localStorage.setItem('khoUseLogs_v12', JSON.stringify(khoUseLogs)); localStorage.setItem('khoImportLogs_v12', JSON.stringify(khoImportLogs));
+        renderSotTable(); renderKhoTable(); renderHRTables(); renderFinanceDashboard(); updateLogsDisplay();
+    }
+
+    document.getElementById('sotUseForm').addEventListener('submit', function(e){
+        e.preventDefault(); const sauceId = parseInt(document.getElementById('sotUseSelect').value);
+        const amount = parseFloat(document.getElementById('sotUseAmount').value); const date = document.querySelectorAll('.sot-date')[0].value;
+        sotUseLogs.push({ sauceId, amount, date, time: getCurrentTimeStr() });
+        document.getElementById('sotFilterDate').value = date; document.getElementById('sotUseAmount').value = ''; saveAndRenderAll();
+    });
+
+    document.getElementById('sotImportForm').addEventListener('submit', function(e){
+        e.preventDefault(); const sauceId = parseInt(document.getElementById('sotImportSelect').value);
+        const amount = parseFloat(document.getElementById('sotImportAmount').value); const date = document.querySelectorAll('.sot-date')[1].value;
+        sotImportLogs.push({ sauceId, amount, date, time: getCurrentTimeStr() });
+        document.getElementById('sotFilterDate').value = date; document.getElementById('sotImportAmount').value = ''; saveAndRenderAll();
+    });
+
+    document.getElementById('khoUseForm').addEventListener('submit', function(e){
+        e.preventDefault(); const itemId = parseInt(document.getElementById('khoUseSelect').value);
+        const amount = parseFloat(document.getElementById('khoUseAmount').value); const date = document.querySelectorAll('.kho-date')[0].value;
+        khoUseLogs.push({ itemId, amount, date, time: getCurrentTimeStr() });
+        document.getElementById('khoFilterDate').value = date; document.getElementById('khoUseAmount').value = ''; saveAndRenderAll();
+    });
+
+    document.getElementById('khoImportForm').addEventListener('submit', function(e){
+        e.preventDefault(); const itemId = parseInt(document.getElementById('khoImportSelect').value);
+        const amount = parseFloat(document.getElementById('khoImportAmount').value); const date = document.querySelectorAll('.kho-date')[1].value;
+        khoImportLogs.push({ itemId, amount, date, time: getCurrentTimeStr() });
+        document.getElementById('khoFilterDate').value = date; document.getElementById('khoImportAmount').value = ''; saveAndRenderAll();
+    });
+
+    function resetAllData(type) {
+        if(prompt("Nhập mật khẩu để reset:") !== "areyousure") { alert("Sai mật khẩu!"); return; }
+        if(type === 'sot') { sotUseLogs = []; sotImportLogs = []; } else { khoUseLogs = []; khoImportLogs = []; }
+        saveAndRenderAll();
+    }
+
+    initDropdowns(); saveAndRenderAll();
+    </script>
+    </body>
+</html>
